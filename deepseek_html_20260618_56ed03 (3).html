@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>HLTV · Зелёный стиль</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #0b1f0b;
+            background-image: radial-gradient(circle at 20% 30%, #1a3a1a 0%, #0b1f0b 90%);
+            min-height: 100vh;
+            padding: 20px 16px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* главный контейнер – ширина как у HLTV */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(18, 40, 18, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 24px 20px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px #3f7a3f inset;
+            border: 1px solid #5f9f5f;
+        }
+
+        /* хедер в духе HLTV */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            margin-bottom: 28px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #3f7a3f;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            font-weight: 800;
+            color: #b3ffb3;
+            background: #1d3d1d;
+            padding: 6px 14px;
+            border-radius: 40px;
+            letter-spacing: 1px;
+            box-shadow: 0 0 12px #6fcf6f44;
+            border: 1px solid #6fcf6f;
+        }
+
+        .logo-icon span {
+            color: #aaffaa;
+        }
+
+        .tagline {
+            color: #b0d8b0;
+            font-weight: 400;
+            font-size: 0.9rem;
+            background: #1f3a1f;
+            padding: 4px 14px;
+            border-radius: 30px;
+            border: 1px solid #4f8f4f;
+        }
+
+        .filter-badge {
+            color: #d4f0d4;
+            background: #1f3f1f;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #5f9f5f;
+            box-shadow: 0 0 6px #3f8f3f55;
+        }
+
+        /* сетка команд – карточки */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px 20px;
+            margin-top: 8px;
+        }
+
+        /* карточка команды — как профиль */
+        .team-card {
+            background: #112711;
+            border-radius: 28px;
+            padding: 18px 16px 20px;
+            border: 1px solid #3f7f3f;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), 0 0 0 1px #2f6a2f inset;
+            transition: 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(2px);
+        }
+
+        .team-card:hover {
+            border-color: #8fcf8f;
+            box-shadow: 0 0 20px #3faf3f33, 0 8px 16px rgba(0, 0, 0, 0.6);
+            transform: scale(1.01);
+        }
+
+        /* шапка карточки: лого + название */
+        .team-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .team-logo {
+            width: 60px;
+            height: 60px;
+            background: #1f3f1f;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #c8f0c8;
+            border: 2px solid #6faf6f;
+            box-shadow: 0 0 10px #3f9f3f66;
+            flex-shrink: 0;
+            background-image: radial-gradient(circle at 30% 30%, #2f5f2f, #1a3a1a);
+            text-transform: uppercase;
+        }
+
+        .team-name-block {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            flex: 1;
+        }
+
+        .team-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #d8ffd8;
+            letter-spacing: 0.3px;
+            text-shadow: 0 0 6px #3faf3f88;
+            line-height: 1.2;
+        }
+
+        .team-link {
+            font-size: 0.7rem;
+            color: #9fcf9f;
+            background: #1d3a1d;
+            padding: 2px 12px;
+            border-radius: 30px;
+            display: inline-block;
+            width: fit-content;
+            border: 1px solid #4f8f4f;
+            text-decoration: none;
+            transition: 0.15s;
+        }
+
+        .team-link:hover {
+            background: #2f5f2f;
+            color: #d0ffd0;
+            border-color: #8fcf8f;
+        }
+
+        /* состав игроков */
+        .players-section {
+            margin: 12px 0 8px;
+        }
+
+        .players-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8fbf8f;
+            margin-bottom: 6px;
+            border-bottom: 1px dashed #3f6f3f;
+            padding-bottom: 4px;
+        }
+
+        .player-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .player-item {
+            background: #1e3a1e;
+            padding: 4px 12px 4px 10px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #d4f0d4;
+            border: 1px solid #3f7a3f;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 4px #0f1f0f;
+        }
+
+        .player-item::before {
+            content: "⚔️";
+            font-size: 0.7rem;
+            opacity: 0.8;
+            margin-right: 2px;
+        }
+
+        /* доп. мета (страна, роль и тп) – можно заполнить */
+        .team-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #2f5f2f;
+            font-size: 0.7rem;
+            color: #9fc99f;
+        }
+
+        .team-tag {
+            background: #1f3f1f;
+            padding: 2px 12px;
+            border-radius: 40px;
+            border: 1px solid #4f8f4f;
+            color: #b8e0b8;
+        }
+
+        .team-country {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .team-country span {
+            background: #1e3a1e;
+            padding: 2px 8px;
+            border-radius: 30px;
+        }
+
+        /* адаптив для телефонов */
+        @media (max-width: 640px) {
+            body {
+                padding: 12px 8px 30px;
+            }
+            .container {
+                padding: 16px 12px 24px;
+                border-radius: 24px;
+            }
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            .logo-area {
+                justify-content: center;
+            }
+            .filter-badge {
+                text-align: center;
+            }
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .team-card {
+                padding: 16px 14px;
+            }
+            .team-logo {
+                width: 54px;
+                height: 54px;
+                font-size: 24px;
+            }
+            .team-name {
+                font-size: 1.1rem;
+            }
+            .player-item {
+                font-size: 0.75rem;
+                padding: 3px 10px;
+            }
+            .team-meta {
+                font-size: 0.65rem;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* кнопка "добавить" — чисто декоративно, но можно юзать */
+        .action-hint {
+            margin-top: 28px;
+            text-align: center;
+            color: #7faf7f;
+            font-size: 0.8rem;
+            border-top: 1px solid #2f5f2f;
+            padding-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .action-hint span {
+            background: #1a3a1a;
+            padding: 6px 20px;
+            border-radius: 60px;
+            border: 1px solid #4f8f4f;
+            color: #b0e0b0;
+        }
+
+        /* пример оформления "зелёное основное" */
+        .accent-green {
+            background: #1f4f1f;
+            border-color: #6fcf6f;
+        }
+
+        /* мелкие правки */
+        .text-muted {
+            color: #8fb08f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- хедер -->
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-icon">⚡<span>HLTV</span></div>
+            <div class="tagline">зелёная версия</div>
+        </div>
+        <div class="filter-badge">🏆 15 команд · профили</div>
+    </div>
+
+    <!-- Сетка команд: 15 штук, все с примерами, которые можно менять -->
+    <div class="team-grid" id="teamGrid">
+        <!-- КОМАНДА 1 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">NAVI</div>
+                <div class="team-name-block">
+                    <div class="team-name">NAVI</div>
+                    <a href="#" class="team-link">navi.gg</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">s1mple</li>
+                    <li class="player-item">electronic</li>
+                    <li class="player-item">b1t</li>
+                    <li class="player-item">Perfecto</li>
+                    <li class="player-item">jL</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#1</span>
+                <span class="team-country">🇺🇦 <span>UA</span></span>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">G2</div>
+                <div class="team-name-block">
+                    <div class="team-name">G2 Esports</div>
+                    <a href="#" class="team-link">g2esports.com</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">NiKo</li>
+                    <li class="player-item">m0NESY</li>
+                    <li class="player-item">huNter-</li>
+                    <li class="player-item">Snax</li>
+                    <li class="player-item">malbsMd</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#3</span>
+                <span class="team-country">🇪🇺 <span>EU</span></span>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">FAZE</div>
+                <div class="team-name-block">
+                    <div class="team-name">FaZe Clan</div>
+                    <a href="#" class="team-link">fazeclan.com</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">karrigan</li>
+                    <li class="player-item">ropz</li>
+                    <li class="player-item">frozen</li>
+                    <li class="player-item">rain</li>
+                    <li class="player-item">broky</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#2</span>
+                <span class="team-country">🌍 <span>INT</span></span>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">VIT</div>
+                <div class="team-name-block">
+                    <div class="team-name">Team Vitality</div>
+                    <a href="#" class="team-link">vitality.gg</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">ZywOo</li>
+                    <li class="player-item">apEX</li>
+                    <li class="player-item">flameZ</li>
+                    <li class="player-item">Spinx</li>
+                    <li class="player-item">mezii</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#4</span>
+                <span class="team-country">🇫🇷 <span>FR</span></span>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">MOUZ</div>
+                <div class="team-name-block">
+                    <div class="team-name">MOUZ</div>
+                    <a href="#" class="team-link">mouz.gg</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">siuhy</li>
+                    <li class="player-item">xertioN</li>
+                    <li class="player-item">torzsi</li>
+                    <li class="player-item">Jimpphat</li>
+                    <li class="player-item">Brollan</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#5</span>
+                <span class="team-country">🇪🇺 <span>EU</span></span>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">ENCE</div>
+                <div class="team-name-block">
+                    <div class="team-name">ENCE</div>
+                    <a href="#" class="team-link">ence.gg</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">SunPayus</li>
+                    <li class="player-item">Maden</li>
+                    <li class="player-item">dycha</li>
+                    <li class="player-item">hades</li>
+                    <li class="player-item">Kylar</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#7</span>
+                <span class="team-country">🇪🇸 <span>ES</span></span>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">FUR</div>
+                <div class="team-name-block">
+                    <div class="team-name">FURIA</div>
+                    <a href="#" class="team-link">furia.gg</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">yuurih</li>
+                    <li class="player-item">KSCERATO</li>
+                    <li class="player-item">arT</li>
+                    <li class="player-item">chelo</li>
+                    <li class="player-item">FalleN</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#9</span>
+                <span class="team-country">🇧🇷 <span>BR</span></span>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">COL</div>
+                <div class="team-name-block">
+                    <div class="team-name">Complexity</div>
+                    <a href="#" class="team-link">complexity.gg</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">EliGE</li>
+                    <li class="player-item">JT</li>
+                    <li class="player-item">floppy</li>
+                    <li class="player-item">Grim</li>
+                    <li class="player-item">hallzerk</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#11</span>
+                <span class="team-country">🇺🇸 <span>US</span></span>
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">VP</div>
+                <div class="team-name-block">
+                    <div class="team-name">Virtus.pro</div>
+                    <a href="#" class="team-link">virtus.pro</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">Jame</li>
+                    <li class="player-item">n0rb3r7</li>
+                    <li class="player-item">fame</li>
+                    <li class="player-item">mir</li>
+                    <li class="player-item">FL1T</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#6</span>
+                <span class="team-country">🇷🇺 <span>RU</span></span>
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">HER</div>
+                <div class="team-name-block">
+                    <div class="team-name">Heroic</div>
+                    <a href="#" class="team-link">heroic.gg</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">cadiaN</li>
+                    <li class="player-item">TeSeS</li>
+                    <li class="player-item">sjuush</li>
+                    <li class="player-item">NertZ</li>
+                    <li class="player-item">nicoodoz</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#8</span>
+                <span class="team-country">🇩🇰 <span>DK</span></span>
+            </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">BIG</div>
+                <div class="team-name-block">
+                    <div class="team-name">BIG</div>
+                    <a href="#" class="team-link">big-clan.gg</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">tabseN</li>
+                    <li class="player-item">syrsoN</li>
+                    <li class="player-item">k1to</li>
+                    <li class="player-item">prosus</li>
+                    <li class="player-item">hyped</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#13</span>
+                <span class="team-country">🇩🇪 <span>DE</span></span>
+            </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">GL</div>
+                <div class="team-name-block">
+                    <div class="team-name">GamerLegion</div>
+                    <a href="#" class="team-link">gamerlegion.gg</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">Snappi</li>
+                    <li class="player-item">acoR</li>
+                    <li class="player-item">isak</li>
+                    <li class="player-item">volt</li>
+                    <li class="player-item">ztr</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#14</span>
+                <span class="team-country">🇪🇺 <span>EU</span></span>
+            </div>
+        </div>
+
+        <!-- 13 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">C9</div>
+                <div class="team-name-block">
+                    <div class="team-name">Cloud9</div>
+                    <a href="#" class="team-link">cloud9.gg</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">Ax1Le</li>
+                    <li class="player-item">sh1ro</li>
+                    <li class="player-item">HObbit</li>
+                    <li class="player-item">Perfecto</li>
+                    <li class="player-item">nafany</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#10</span>
+                <span class="team-country">🇷🇺 <span>RU</span></span>
+            </div>
+        </div>
+
+        <!-- 14 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">FN</div>
+                <div class="team-name-block">
+                    <div class="team-name">Fnatic</div>
+                    <a href="#" class="team-link">fnatic.com</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">KRIMZ</li>
+                    <li class="player-item">mezii</li>
+                    <li class="player-item">roeJ</li>
+                    <li class="player-item">nicoodoz</li>
+                    <li class="player-item">Afro</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#15</span>
+                <span class="team-country">🇪🇺 <span>EU</span></span>
+            </div>
+        </div>
+
+        <!-- 15 -->
+        <div class="team-card">
+            <div class="team-header">
+                <div class="team-logo">SAW</div>
+                <div class="team-name-block">
+                    <div class="team-name">SAW</div>
+                    <a href="#" class="team-link">saw.gg</a>
+                </div>
+            </div>
+            <div class="players-section">
+                <div class="players-label">состав</div>
+                <ul class="player-list">
+                    <li class="player-item">EWjerkz</li>
+                    <li class="player-item">story</li>
+                    <li class="player-item">MUTiRiS</li>
+                    <li class="player-item">rmn</li>
+                    <li class="player-item">arrozdoce</li>
+                </ul>
+            </div>
+            <div class="team-meta">
+                <span class="team-tag">#12</span>
+                <span class="team-country">🇵🇹 <span>PT</span></span>
+            </div>
+        </div>
+        <!-- конец 15 команд -->
+    </div>
+
+    <!-- подсказка -->
+    <div class="action-hint">
+        <span>✏️ меняй название, ссылку, лого (текст), игроков в HTML</span>
+        <span>🌿 зелёное оформление · адаптив</span>
+    </div>
+</div>
+
+</body>
+</html>
